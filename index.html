@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Notepad</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      margin: 0;
+    }
+    textarea {
+      width: 80%;
+      height: 80%;
+      padding: 20px;
+      font-size: 18px;
+      font-family: monospace;
+      border: 2px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      resize: none;
+    }
+  </style>
+</head>
+<body>
+  <textarea id="notepad" placeholder="Start typing..."></textarea>
+  <script>
+    const textarea = document.getElementById('notepad');
+
+    // Save to localStorage
+    textarea.addEventListener('input', () => {
+      localStorage.setItem('notepad-content', textarea.value);
+    });
+
+    // Load from localStorage
+    window.onload = () => {
+      const savedContent = localStorage.getItem('notepad-content');
+      if (savedContent) {
+        textarea.value = savedContent;
+      }
+    };
+  </script>
+</body>
+</html>
